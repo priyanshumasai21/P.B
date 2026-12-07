@@ -1,0 +1,10 @@
+node_modules/
+PriBha/desktop/dist/
+PriBha/mobile/www/
+PriBha/mobile/android/
+PriBha/server/.venv/
+PriBha/server/Wan2.1/
+PriBha/server/checkpoints/
+PriBha/server/weights/
+PriBha/server/outputs/
+__pycache__/
