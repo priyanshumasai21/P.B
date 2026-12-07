@@ -2,20 +2,15 @@
 name: Deploy Jekyll with GitHub Pages dependencies preinstalled
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment; do not cancel in-progress deployments.
 concurrency:
   group: "pages"
   cancel-in-progress: false
@@ -25,27 +20,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.1.1
+        uses: actions/checkout@v4
 
       - name: Setup Pages
-        uses: actions/configure-pages@a1145a46dfda2e5f0d3bb8a7dcd8c1d10f439519 # v5.0.0
+        uses: actions/configure-pages@v5
 
       - name: Build with Jekyll
-        uses: actions/jekyll-build-pages@e6eda6c438158d4dd6f9b2a774769ef43cfbdadb # v1.0.10
+        uses: actions/jekyll-build-pages@v1
         with:
           source: ./
           destination: ./_site
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@71aef2182db369e2bcd59b278c5c1e2d70c437de # v3.0.1
+        uses: actions/upload-pages-artifact@v3
 
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@33c91d33f0beff133e1c0731bdb18c6e10175ed8 # v5.0.7
+        uses: actions/deploy-pages@v4
