@@ -2,44 +2,117 @@
 name: Deploy Jekyll with GitHub Pages dependencies preinstalled
 
 on:
+  push:Jekyll gh pages
+ · YML
+# PriBha — website + Android app + desktop apps. Created by Priyanshu Bhatia. All rights reserved.
+name: Build PriBha
+ 
+on:
   push:
-    branches: ["main"]
+    branches: [main]
   workflow_dispatch:
-
+ 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
+ 
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
+  group: pribha
+  cancel-in-progress: true
+ 
 jobs:
-  build:
+  website:
+    name: Website
     runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Build with Jekyll
-        uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./
-          destination: ./_site
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-
-  deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
-    runs-on: ubuntu-latest
-    needs: build
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - uses: actions/checkout@v5
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: PriBha/web
+      - id: deploy
         uses: actions/deploy-pages@v4
+ 
+  android:
+    name: Android app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - name: Build APK
+        working-directory: PriBha/mobile
+        run: |
+          npm ci
+          npm run copy-web
+          [ -d android ] || npx cap add android
+          npm run icons
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/PriBha-Android.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PriBha-Android
+          path: PriBha-Android.apk
+ 
+  desktop:
+    name: Desktop app (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Build
+        working-directory: PriBha/desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: |
+          npm ci
+          npx electron-builder --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PriBha-Desktop-${{ matrix.os }}
+          if-no-files-found: warn
+          path: |
+            PriBha/desktop/dist/*.exe
+            PriBha/desktop/dist/*.dmg
+            PriBha/desktop/dist/*.AppImage
+ 
+  release:
+    name: Publish downloads
+    needs: [android, desktop]
+    if: ${{ !cancelled() && needs.android.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: PriBha 1.0.${{ github.run_number }}
+          body: |
+            PriBha — Image & Video Enhancer. Created by Priyanshu Bhatia. All rights reserved.
+            Android: PriBha-Android.apk · Windows: PriBha-Setup / PriBha-Portable · Mac: .dmg · Linux: .AppImage
+          files: out/*
