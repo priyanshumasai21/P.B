@@ -1,0 +1,69 @@
+{
+  "name": "pribha",
+  "productName": "PriBha",
+  "version": "1.0.0",
+  "description": "PriBha \u2014 Image & Video Enhancer. Created by Priyanshu Bhatia. All rights reserved.",
+  "author": "Priyanshu Bhatia",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.pribha.desktop",
+    "productName": "PriBha",
+    "copyright": "\u00a9 2026 Priyanshu Bhatia. All rights reserved.",
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../web",
+        "to": "web"
+      }
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "PriBha",
+      "artifactName": "PriBha-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.photography",
+      "artifactName": "PriBha-${version}-mac-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "build/icon.png",
+      "category": "Graphics",
+      "maintainer": "Priyanshu Bhatia",
+      "artifactName": "PriBha-${version}-linux-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "PriBha-Portable-${version}.${ext}"
+    }
+  }
+}

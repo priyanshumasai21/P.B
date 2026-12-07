@@ -1,0 +1,8 @@
+PriBha
+Copyright (c) 2026 Priyanshu Bhatia. All rights reserved.
+
+This software (the PriBha website, mobile app wrapper and PriBha Server code) and its
+name, logo and design are the property of Priyanshu Bhatia. No part of it may be copied,
+modified, distributed or used commercially without written permission from the author.
+
+Third-party components keep their own open-source licences; see NOTICE.md.

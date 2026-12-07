@@ -1,0 +1,25 @@
+{
+  "name": "pribha-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PriBha mobile app (Android / iOS) — created by Priyanshu Bhatia. All rights reserved.",
+  "author": "Priyanshu Bhatia",
+  "license": "UNLICENSED",
+  "scripts": {
+    "copy-web": "node -e \"const fs=require('fs');fs.rmSync('www',{recursive:true,force:true});fs.cpSync('../web','www',{recursive:true})\"",
+    "icons": "capacitor-assets generate --android --iconBackgroundColor '#141113' --splashBackgroundColor '#121012'",
+    "sync": "npm run copy-web && cap sync",
+    "android": "npm run sync && cap open android",
+    "apk": "npm run sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.1.1",
+    "@capacitor/core": "9.1.1",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/share": "9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "9.1.1"
+  }
+}

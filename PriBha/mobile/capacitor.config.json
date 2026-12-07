@@ -1,0 +1,7 @@
+{
+  "appId": "com.pribha.app",
+  "appName": "PriBha",
+  "webDir": "www",
+  "server": { "androidScheme": "http", "cleartext": true },
+  "android": { "allowMixedContent": true }
+}

@@ -1,0 +1,10 @@
+# PriBha Server — extra packages (Wan2.1's own requirements are installed by setup.sh)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+spandrel>=0.4
+opencv-python>=4.9
+imageio-ffmpeg>=0.5
+huggingface_hub>=0.24
+pillow
+numpy<2
